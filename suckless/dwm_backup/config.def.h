@@ -48,7 +48,7 @@ static const char *mountcmd[]   = { SCRIPT("drive-mount.sh"),     NULL };
 static const char *networkcmd[] = { SCRIPT("network-connect.sh"), NULL };
 static const char *killcmd[]    = { SCRIPT("kill-processes.sh"),  NULL };
 static const char *bluetooth[]  = { SCRIPT("bluetooth.sh"),       NULL };
- 
+static const char *background[] = { SCRIPT("background.sh"),      NULL };
 
 /* PipeWire volume control */
 static const char *mutecmd[]   = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
@@ -192,6 +192,7 @@ static const Key keys[] = {
   { MODKEY|ShiftMask,     XK_n,      spawn, {.v = networkcmd } },
   { MODKEY|ShiftMask,     XK_k,      spawn, {.v = killcmd } },
   { MODKEY|ShiftMask,     XK_b,      spawn, {.v = bluetooth } },
+  { MODKEY|ShiftMask,     XK_w,      spawn, {.v = background } },
 
   /* ====================          Tag keys       =====================*/
 	TAGKEYS(                        XK_1,                      0)
