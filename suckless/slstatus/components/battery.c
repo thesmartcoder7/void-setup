@@ -73,16 +73,65 @@
 	}
 
 	const char *
+	battery_status(const char *bat)
+	{
+		static const char *discharging_icons[] = {
+			"󰁺", "󰁻", "󰁼", "󰁽", "󰁾",
+			"󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+		};
+
+		static const char *charging_icons[] = {
+			"󰢜", "󰂆", "󰂇", "󰂈", "󰢝",
+			"󰂉", "󰢞", "󰂊", "󰂋", "󰂅"
+		};
+
+		int cap_perc;
+		int index;
+		char path[PATH_MAX];
+		char state[12];
+		const char *icon;
+
+		if (esnprintf(path, sizeof(path),
+					POWER_SUPPLY_CAPACITY, bat) < 0)
+			return NULL;
+
+		if (pscanf(path, "%d", &cap_perc) != 1)
+			return NULL;
+
+		if (esnprintf(path, sizeof(path),
+					POWER_SUPPLY_STATUS, bat) < 0)
+			return NULL;
+
+		if (pscanf(path, "%12[a-zA-Z ]", state) != 1)
+			return NULL;
+
+		if (cap_perc < 0 || cap_perc > 100)
+			return bprintf("󰂃");
+
+		index = cap_perc / 10;
+
+		if (index == 10)
+			index = 9;
+
+		if (!strcmp(state, "Charging"))
+			icon = charging_icons[index];
+	else
+			icon = discharging_icons[index];
+
+		return bprintf("%s %d%%", icon, cap_perc);
+	}
+
+	const char *
 	battery_state(const char *bat)
 	{
 		static struct {
 			char *state;
 			char *symbol;
 		} map[] = {
-			{ "Charging",    " " },
-			{ "Discharging", "" },
-			{ "Full",        "" },
-			{ "Not charging", "󰚦 " },
+			{ "Charging",    "󱐋" },
+			{ "Discharging",  "" },
+			{ "Full",         "" },
+			{ "Not charging", "" },
 		};
 		size_t i;
 		char path[PATH_MAX], state[12];
