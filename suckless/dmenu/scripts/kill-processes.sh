@@ -12,7 +12,7 @@ font="JetBrainsMono Nerd Font Mono:size=14"
 
 selected=$(ps -u "$USER" -o pid,comm --sort=-%cpu | \
            tail -n +2 | \
-           dmenu -i -l 20 -p "Kill process:" -fn "$font" -nb "$gray_1" -nf "$gray_3" -sb "$gray_5" -sf "$gray_4" | \
+           dmenu -i -l 20 -p "Kill process:" -fn "$font" | \
            awk '{print $1}')
 
 if [ -n "$selected" ]; then

@@ -8,12 +8,7 @@ gray_5="#595959"
 font="JetBrainsMono Nerd Font Mono:size=14"
 
 dmenu_cmd() {
-    dmenu -i -p "$1" \
-        -fn "$font" \
-        -nb "$gray_1" \
-        -nf "$gray_3" \
-        -sb "$gray_5" \
-        -sf "$gray_4"
+    dmenu -i -p "$1" -fn "$font"
 }
 
 notify() {

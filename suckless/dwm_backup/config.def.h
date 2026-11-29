@@ -19,14 +19,14 @@ static const char col_gray3[]       = "#bbbbbb";
 static const char col_gray4[]       = "#eeeeee";
 static const char col_cyan[]        = "#595959";
 
-static const char *colors[][3]      = {
+/*static const char *colors[][3]      = {
 	//               fg         bg         border   
 	[SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
 	[SchemeSel]  = { col_gray4, col_cyan,  col_cyan  },
-};
+};*/
 
 /* Pywal color-scheme config --- activate when pywal is configured well! */
-// #include "/home/samuel/.cache/wal/colors-wal-dwm.h";
+#include "/home/samuel/.cache/wal/colors-wal-dwm.h"
 
 /* If you use amixer, use this instead. Thanks go to DaniOrt3ga. */
 
@@ -123,7 +123,7 @@ static const Layout layouts[] = {
 
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = { "/usr/local/bin/dmenu_run", "-c", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
+static const char *dmenucmd[] = { "/usr/local/bin/dmenu_run", "-c", "-m", dmenumon, "-fn", dmenufont, NULL };
 static const char *termcmd[]  = { "kitty", NULL };
 static const char *flameshot[] = {"flameshot", "gui", NULL };
 /* static const char *statuscmd[] = { "slstatus", NULL }; */
