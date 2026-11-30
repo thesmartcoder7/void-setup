@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# remove originals
+rm -rf dwm
+rm -rf dmenu
+rm -rf slstatus
+
+# restore from backups
+cp -r dwm_backup dwm
+cp -r dmenu_backup dmenu
+cp -r slstatus_backup slstatus

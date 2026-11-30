@@ -1,4 +1,4 @@
 #!/usr/bin/bash
 
-echo "Hello from the wallpaper script!"
+~/.config/dunst/update-theme.sh
 

@@ -1,18 +1,19 @@
 /* See LICENSE file for copyright and license details. */
+#define SESSION_FILE "/tmp/dwm-session"
 
 /* appearance */
 static const unsigned int borderpx  = 2;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
 static const int swallowfloating    = 0;        /* 1 means swallow floating windows by default */
-static const unsigned int gappih    = 5;       /* horiz inner gap between windows */
-static const unsigned int gappiv    = 5;       /* vert inner gap between windows */
-static const unsigned int gappoh    = 5;       /* horiz outer gap between windows and screen edge */
-static const unsigned int gappov    = 5;       /* vert outer gap between windows and screen edge */
+static const unsigned int gappih    = 3;       /* horiz inner gap between windows */
+static const unsigned int gappiv    = 3;       /* vert inner gap between windows */
+static const unsigned int gappoh    = 3;       /* horiz outer gap between windows and screen edge */
+static const unsigned int gappov    = 3;       /* vert outer gap between windows and screen edge */
 static       int smartgaps          = 0;        /* 1 means no outer gap when there is only one window */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;       /* 0 means bottom bar */
-static const char *fonts[]          = { "JetBrainsMono Nerd Font:size=13" }; /* vscode font: 'Droid Sans Mono', 'monospace', monospace*/
-static const char dmenufont[]       = "JetBrainsMono Nerd Font:size=13";
+static const char *fonts[]          = { "DroidSansM Nerd Font:size=13" }; /* vscode font: 'Droid Sans Mono', 'monospace', monospace*/
+static const char dmenufont[]       = "DroidSansM Nerd Font:size=13";
 static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
@@ -208,6 +209,7 @@ static const Key keys[] = {
 
   /* ====================          Quit       =====================*/
 	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
+	{ MODKEY|ControlMask,           XK_r,      quit,           {1} }, 
 };
 
 /* button definitions */
