@@ -1,5 +1,5 @@
 # laptop configurations
-./$HOME/.config/void-setup/laptop_config.sh &
+# ./$HOME/.config/void-linux/laptop_config.sh &
 
 # Ensure XDG_RUNTIME_DIR is set
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
@@ -11,19 +11,22 @@ eval $( dbus-launch --sh-syntax --exit-with-session )
 dunst &
 
 # ensure wifi is unblocked
-rfkill unblock wlan
+# rfkill unblock wlan
 
 # ensure bluetooth is unblocked
-rfkill unblock bluetooth
+# rfkill unblock bluetooth
 
 # re-apply udev sound issue
-/usr/bin/udevadm trigger --subsystem-match=sound
+# /usr/bin/udevadm trigger --subsystem-match=sound
 
 # start the audio stack
 pipewire &
 
 # set background image
-feh --bg-scale ~/.config/void-setup/wallpapers/void-space.png  &
+# feh --bg-scale ~/.config/void-setup/wallpapers/void-space.png  &
+
+# set background from pywal16
+wal -R &
 
 # terminal transparency
 if ! ps aux | grep -v grep | grep picom > /dev/null; then
